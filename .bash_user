@@ -1,82 +1,4 @@
-# WHD bash profile by JEKA
-
-#############################################################################
-# PS1 & PS2
-#############################################################################
-
-YELLOW='\[\e[0;38;5;178m\]'
-YELLOWBOLD='\[\e[1;38;5;178m\]'
-RED='\[\e[0;38;5;124m\]'
-REDBOLD='\[\e[1;38;5;124m\]'
-BLUE='\[\e[0;38;5;4m\]'
-BLUEBOLD='\[\e[1;38;5;4m\]'
-GREEN='\[\e[0;38;5;64m\]'
-GREENBOLD='\[\e[1;38;5;64m\]'
-MAGENTA='\[\e[0;38;5;205m\]'
-MAGENTABOLD='\[\e[1;38;5;205m\]'
-TURQOISE='\[\e[0;38;5;81m\]'
-TURQOISEBOLD='\[\e[1;38;5;81m\]'
-NC='\[\e[0m\]' #no color
-NCBOLD='\[\e[0m\e[2m\]' #no color
-
-DOWNBAR='\342\224\214'
-HORBAR='\342\224\200'
-UPBAR='\342\224\224'
-HORBARPLUG='\342\225\274'
-CROSS='\342\234\227'
-
-function file_module {
-    echo $HORBAR[$BLUE$(ls -al | grep ^- | wc -l)'/'$BLUEBOLD$(ls -l | grep ^d | wc -l), $BLUE$(ls -lah | grep -m 1 total | sed 's/total //')$NC]
-}
-function time_module {
-    echo $NCBOLD'\A'$NC
-}
-
-function location_module {
-    echo \ \ \<$GREEN'\w'$NC\>
-}
-function dollar_module {
-    if [ $1 -ne 0 ]; then
-        echo -ne $RED
-    else
-        echo -ne $GREEN
-    fi
-    echo -ne ' $' $NC
-}
-function newline_module {
-    echo "\n"$NC$UPBAR$HORBAR
-}
-
-function begin_module {
-    echo $NC$DOWNBAR$HORBAR
-}
-
-function retval_module {
-    [[ $? != 0 ]] && echo [$RED$CROSS$NC]
-}
-
-function user_module {
-     echo $HORBAR[$(if [[ ${EUID} == 0 ]]; then echo $RED'\h'; else echo $YELLOWBOLD'\u'$NC'@'$YELLOW'\h'; fi)$NC]
-}
-
-function docker_module {
-    if [[ $SSH_CLIENT == '127.0.0.1'* ]] || [[ $SSH_CLIENT == '::1'* ]]; then
-        MYCLIENT=$REDBOLD'd'$NC
-    elif [[ $SSH_CLIENT == '' ]] || [[ $SSH_CLIENT == '10.100.117.67'* ]]; then
-        MYCLIENT=$RED'l'$NC
-    else
-        MYCLIENT=$NC$SSH_CLIENT
-    fi
-    echo $HORBAR[$MYCLIENT]
-}
-update_ps1() {
-    local EXCODE=$?
-    # PS1=$(dollar_module "$EXCODE")
-    PS1=$(time_module)$(location_module)$(dollar_module "$EXCODE")
-    # PS1=$(begin_module)$(retval_module)$(time_module)$(user_module)$(docker_module)$(file_module)$(newline_module)$(location_module)$(dollar_module)
-}
-PROMPT_COMMAND="update_ps1"
-
+# WHD bash profile by JEKA. Loaded by .bash_profile
 
 
 
@@ -87,16 +9,249 @@ PROMPT_COMMAND="update_ps1"
 # Loading aliases
 #############################################################################
 . ~/.bash_aliases
+# source ~/.git-prompt.sh
 
 
 #############################################################################
 # EXPORTS
 #############################################################################
 # P4 settings
+# export GIT_PS1_SHOWDIRTYSTATE=1
+# export GIT_PS1_SHOWUNTRACKEDFILES=1
+# export GIT_PS1_SHOWUPSTREAM="auto"
 
+# flask server setup
+# export FLASK_APP='/scratch/dev/web/hello.py'
+# export FLASK_DEBUG=1
 
+# # Add ESW scripts to path
+# test -e /scratch/tools/esw_scripts && { \
+#     another_path=/scratch/tools/esw_scripts; \
+#     addpath another_path PATH appending; \
+#     source _esw_scripts.source; }
 
+# Adding matlab paths for eclipse to work with PDMs
+# We must add the /lib/x86_64-linux-gnu path before the matlab, because it ships with another version for libcurl.so which is otherwise loaded before the required one for some reason...
+# export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/lib/x86_64-linux-gnu:/usr/pack/matlab-r2022a-cgh/x86_64/bin/glnxa64:/usr/pack/matlab-r2022a-cgh/x86_64/sys/os/glnxa64
+# export GTS_MATLAB_ROOT=/usr/pack/matlab-r2022a-cgh/x86_64/
 
+# export LD_LIBRARY_PATH="/home/jeka/lib:$LD_LIBRARY_PATH"
+# export JAVA_HOME=/scratch/tools/gearbox/java/jre-8u202-linux-x64
+
+# Adding CPPFLAGS for libffi
+export CPPFLAGS="-I$HOME/lib/libffi-3.2/include/"
+
+# # Adding LDFLAGS for local lib
+export LDFLAGS="-L$HOME/lib"
+
+# Bash editor
+export EDITOR=nano
+
+#export LANG
+export LANG=en_DK.UTF-8
+
+#Add home/usr/bin to path
+export PATH=$PATH:/home/jeka/usr/bin:/home/jeka/.local/bin
+
+# export NIX_PATH="nixpkgs=https://github.com/NixOS/nixpkgs/archive/refs/heads/release-22.05.tar.gz"
+export NIX_PATH="nixpkgs=https://github.com/NixOS/nixpkgs/archive/refs/heads/release-25.05.tar.gz"
+# export NIX_PATH="https://github.com/nixos/nixpkgs/tarball/25.05"
+
+#############################################################################
+# PS1 & PS2
+#############################################################################
+# Run this script to print colors and numbers:
+
+## print_color_codes.sh
+# #!/bin/bash
+# color=16;
+
+# while [ $color -lt 245 ]; do
+#     echo -e "$color: \\033[38;5;${color}mhello\\033[48;5;${color}mworld\\033[0m"
+#     ((color++));
+# done
+
+ORANGE="\[\033[0;38;5;166m\]"
+ORANGEBOLD="\[\033[1;38;5;166m\]"
+RED="\[\033[0;38;5;196m\]"
+REDBOLD="\[\033[1;38;5;196m\]"
+BRIGHTGREEN="\[\033[0;38;5;154m\]"
+BRIGHTGREENBOLD="\[\033[1;38;5;154m\]"
+YELLOW="\[\033[0;38;5;178m\]"
+YELLOWBOLD="\[\033[1;38;5;178m\]"
+GREEN="\[\033[0;38;5;70m\]"
+GREENBOLD="\[\033[1;38;5;70m\]"
+BLUE="\[\033[0;38;5;69m\]"
+BLUEBOLD="\[\033[1;38;5;69m\]"
+PURPLE="\[\033[0;38;5;57m\]"
+PURPLEBOLD="\[\033[1;38;5;57m\]"
+GREY="\[\033[0;38;5;16m\]"
+GREYBOLD="\[\033[1;38;5;16m\]"
+NC='\[\033[0m\]' #no color
+NCBOLD='\[\033[0m\e[2m\]' #no color
+
+DOWNBAR='\342\224\214'
+HORBAR='\342\224\200'
+UPBAR='\342\224\224'
+HORBARPLUG='\342\225\274'
+CROSS='\342\234\227'
+
+function file_module {
+    N_AF=$(find -mindepth 1 -maxdepth 1 -type f -printf x | wc -c)
+    N_AD=$(find -mindepth 1 -maxdepth 1 -type d -printf x | wc -c)
+    N_F=$(ls -l | grep ^- | wc -l)
+    N_D=$(ls -l | grep ^d | wc -l)
+    N_HF=$((N_AF-N_F))
+    N_HD=$((N_AD-N_D))
+    SZ=$(ls -lah | grep -m 1 total | sed 's/total //')
+    echo '  '$BLUE$N_F''$BLUEBOLD'/'$N_D' (.'$BLUE$N_HF$BLUEBOLD'/.'$N_HD'), ' $BLUE$SZ$NC'  '
+}
+
+function time_module {
+    echo $HORBAR$GREY '\A' $NC
+}
+
+function location_module {
+    echo \<$GREEN'\w'$NC\>
+}
+# Fancy location module: Shortens long paths under /scratch/workspaces/
+function location_module_fancy {
+    echo -n \<$GREEN
+    local prefix="/scratch/workspaces/"
+    local max=3
+    local cwd="$PWD"
+    if [[ "$cwd" == $prefix* ]]; then
+        local rest="${cwd#$prefix}"
+        local workspace="${rest%%/*}"
+        local path="${rest#*/}"
+        if [[ "$rest" == "$workspace" ]]; then
+            echo -n ".../$workspace"
+        else
+            IFS='/' read -ra parts <<< "$path"
+            local n=${#parts[@]}
+            if (( n > max + 1 )); then
+                # Join last $max elements with /
+                local last_parts=""
+                for ((i=n-max; i<n; i++)); do
+                    last_parts+="${parts[i]}"
+                    if (( i < n-1 )); then
+                        last_parts+="/"
+                    fi
+                done
+                echo -n ".../$workspace/.../$last_parts"
+            elif (( n == max + 1 )); then
+                # Print the full path after the workspace
+                echo -n ".../$workspace/$path"
+            else
+                echo -n ".../$workspace/$path"
+            fi
+        fi
+    else
+        echo -n "\w"
+    fi
+    echo $NC\>
+}
+
+function dollar_module {
+    echo '$ '
+}
+
+function newline_module {
+    echo "\n"$UPBAR$HORBAR' '
+}
+
+function begin_module {
+    echo "\n"$NC$DOWNBAR
+}
+
+function retval_module {
+    [[ $? != 0 ]] && echo [$RED$CROSS$NC]
+}
+
+function user_module {
+     echo '  '$(if [[ ${EUID} == 0 ]]; then echo $ORANGE'\h'; else echo $ORANGE'\u'$ORANGEBOLD'@'$ORANGE'\h'; fi)$NC' '
+}
+
+function parse_git_branch() {
+     git branch 2> /dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/\1/'
+}
+
+function color_changes_in_branch() {
+    if [ ! -z "$(git status --short)" ]; then
+      echo $YELLOWBOLD
+    else
+      echo $YELLOW
+    fi
+}
+
+function os_module() {
+  if [ -f /etc/os-release ]; then
+      # freedesktop.org and systemd
+      . /etc/os-release
+      OS=$NAME
+      VER=$VERSION_ID
+  elif type lsb_release >/dev/null 2>&1; then
+      # linuxbase.org
+      OS=$(lsb_release -si)
+      VER=$(lsb_release -sr)
+  elif [ -f /etc/lsb-release ]; then
+      # For some versions of Debian/Ubuntu without lsb_release command
+      . /etc/lsb-release
+      OS=$DISTRIB_ID
+      VER=$DISTRIB_RELEASE
+  elif [ -f /etc/debian_version ]; then
+      # Older Debian/Ubuntu/etc.
+      OS=Debian
+      VER=$(cat /etc/debian_version)
+  else
+      # Fall back to uname, e.g. "Linux <version>", also works for BSD, etc.
+      OS=$(uname -s)
+      VER=$(uname -r)
+  fi
+  echo $PURPLEBOLD\($OS v. $VER\)$NC
+}
+
+function git_module {
+    GIT_BRANCH=$(parse_git_branch)
+    if [ ! -z "$GIT_BRANCH" ]; then
+        echo ' '$(color_changes_in_branch)$GIT_BRANCH$NC
+    fi
+    #  echo $HORBAR$(parse_git_branch)$NC
+}
+
+function nix_module {
+    if [ -n "$IN_NIX_SHELL" ]; then
+        echo ''$BRIGHTGREEN'nix-shell'$NC' '
+    fi
+}
+
+function docker_module {
+    if [[ $SSH_CLIENT == '127.0.0.1'* ]] || [[ $SSH_CLIENT == '::1'* ]] || [[ $SSH_CLIENT == *' 22' ]]; then
+        MYCLIENT=$REDBOLD'd'$NC
+    elif [[ $SSH_CLIENT == '' ]] || [[ $SSH_CLIENT == '10.100.'* ]]; then
+        MYCLIENT=$RED'l'$NC
+    else
+        MYCLIENT=$NC$SSH_CLIENT
+    fi
+    echo ' '$MYCLIENT' '
+}
+
+function pyenv_module {
+    venv_name=$(basename "$"$VIRTUAL_ENV)
+     if [ ! -z "$VIRTUAL_ENV" ]; then
+        echo ' '$BRIGHTGREENBOLD$venv_name$NC' '
+    fi
+}
+
+function update_ps1 {
+    # PS1=$(begin_module)$(retval_module)$(time_module)$(os_module)$(user_module)$(pyenv_module)$(nix_module)$(newline_module)$(location_module_fancy)$(dollar_module)
+    PS1=$(begin_module)$(retval_module)$(time_module)$(os_module)$(user_module)$(pyenv_module)$(nix_module)$(git_module)$(newline_module)$(location_module_fancy)$(dollar_module)
+}
+
+PROMPT_DIRTRIM=6
+PROMPT_COMMAND=update_ps1
+
+# 
 
 
 
@@ -110,7 +265,7 @@ export HISTFILESIZE=65535
 # When the shell exits, append to the history file instead of overwriting it
 shopt -s histappend
 # After each command, append to the history file and reread it
-# export PROMPT_COMMAND="history -a; history -c; history -r; $PROMPT_COMMAND"
+export PROMPT_COMMAND="history -a; history -c; history -r; $PROMPT_COMMAND"
 
 
 
@@ -119,6 +274,53 @@ shopt -s histappend
 #############################################################################
 bind '"\e[A": history-search-backward' 2>/dev/null
 bind '"\e[B": history-search-forward' 2>/dev/null
+
+
+
+#############################################################################
+# function Extract for common file formats
+#############################################################################
+
+SAVEIFS=$IFS
+IFS=$(echo -en "\n\b")
+
+function extract {
+ if [ -z "$1" ]; then
+    # display usage if no parameters given
+    echo "Usage: extract <path/file_name>.<zip|rar|bz2|gz|tar|tbz2|tgz|Z|7z|xz|ex|tar.bz2|tar.gz|tar.xz>"
+    echo "       extract <path/file_name_1.ext> [path/file_name_2.ext] [path/file_name_3.ext]"
+ else
+    for n in "$@"
+    do
+      if [ -f "$n" ] ; then
+          case "${n%,}" in
+            *.tar.bz2|*.tar.gz|*.tar.xz|*.tbz2|*.tgz|*.txz|*.tar) 
+                         tar xvf "$n"       ;;
+            *.lzma)      unlzma ./"$n"      ;;
+            *.bz2)       bunzip2 ./"$n"     ;;
+            *.rar)       unrar x -ad ./"$n" ;;
+            *.gz)        gunzip ./"$n"      ;;
+            *.zip)       unzip ./"$n"       ;;
+            *.z)         uncompress ./"$n"  ;;
+            *.7z|*.arj|*.cab|*.chm|*.deb|*.dmg|*.iso|*.lzh|*.msi|*.rpm|*.udf|*.wim|*.xar)
+                         7z x ./"$n"        ;;
+            *.xz)        unxz ./"$n"        ;;
+            *.exe)       cabextract ./"$n"  ;;
+            *.cpio)      cpio -id < ./"$n"  ;;
+            *)
+                         echo "extract: '$n' - unknown archive method"
+                         return 1
+                         ;;
+          esac
+      else
+          echo "'$n' - file does not exist"
+          return 1
+      fi
+    done
+fi
+}
+
+IFS=$SAVEIFS
 
 
 
@@ -152,11 +354,25 @@ popd()
   # dirs
 }
 
+
 alias cd='pushd'
 alias back='popd'
 alias b='popd'
 alias flip='pushd_builtin'
 
+
+#############################################################################
+# Add GIT auto completion
+#############################################################################
+if [ -f ~/.git-completion.bash ]; then
+  . ~/.git-completion.bash
+fi
+complete -o bashdefault -o default -o nospace -F __git_wrap__git_main g
+
+#############################################################################
+# Bash completion
+#############################################################################
+source /usr/share/bash-completion/bash_completion
 
 #############################################################################
 # Custom settings
