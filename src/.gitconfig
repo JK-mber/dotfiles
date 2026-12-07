@@ -1,0 +1,73 @@
+[user]
+    name = Johannes Engell Kamber
+    email = jeka@demant.com
+[merge]
+    tool = code
+    ff = false
+    renamelimit = 5000
+[mergetool "code"]
+    cmd = code --wait --merge $REMOTE $LOCAL $BASE $MERGED
+[diff]
+    tool = code
+    ignoreSubmodules = dirty
+[difftool "code"]
+    cmd = code --wait --diff $LOCAL $REMOTE
+[core]
+    editor = code --wait
+	excludesfile = /home/jeka/.config/git/ignore
+[alias]
+    a = add
+    b = branch
+    c = commit
+    ca = commit -a
+    caa = commit -a --amend
+    cam = !git add -A && git commit -m
+    cl = clean -ffdx
+    cm = commit -m
+    co = checkout
+    cp = cherry-pick
+    cr = commit --amend
+    f = fetch
+    l = log --pretty=\"format:%C(yellow)%h %C(bold blue)(%ad)%C(no-bold)%C(dim) →(%cd) %C(no-dim)%C(bold green)%al%C(auto)% gd%d %s\" --date=short
+    l1 = l -1
+    l5 = l -5
+    ll =  log
+    lc = l --name-status
+    m = merge
+    ma = merge --abort
+    mc = merge --continue
+    p = pull
+    r = reset
+    rb = rebase
+    rba = rebase --abort
+    rbc = rebase --continue
+    rbi = rebase --interactive
+    rh = reset --hard
+    rs = reset --soft
+    s = status
+    st = stash
+    stp = stash pop
+    stl = stash list
+    su = submodule update --recursive
+    sui = submodule update --init --recursive
+    sw = switch
+    t = tag
+    
+    u = "!git p; git su"
+    pc = !git stash && git pull && git stash pop
+    clb = !git branch -D `git branch --list | grep change`q
+    fixlfs = !git lfs uninstall && git reset --hard && git lfs install --force && git lfs pull && git reset --hard
+
+    aliases = config --get-regexp alias
+[pull]
+    ff = true
+    rebase = false
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	# required = true
+[rerere]
+	enabled = true
+[clean]
+    excludesfile = /home/jeka/.config/git/ignore
