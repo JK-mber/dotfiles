@@ -1,0 +1,5 @@
+.vscode
+tmp/
+
+# aurora auto generated files:
+*.code-workspace
